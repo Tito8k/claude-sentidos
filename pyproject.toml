@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-sentidos"
+version = "0.1.0"
+description = "Ojos y oídos locales y económicos para Claude: visión, OCR, audio, voz y vídeo analizados en tu Mac vía MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["mcp>=2", "numpy", "pillow", "opencv-python-headless"]
+
+[project.scripts]
+sentidos = "sentidos.servidor:main"
+
+[tool.setuptools]
+packages = ["sentidos"]
+
+[tool.setuptools.package-data]
+sentidos = ["swift/*.swift", "swift/Info.plist"]
