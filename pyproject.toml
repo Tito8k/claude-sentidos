@@ -9,7 +9,7 @@ description = "Ojos y oídos locales y económicos para Claude: visión, OCR, au
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["mcp>=2", "numpy", "pillow", "opencv-python-headless>=4.8,<5", "faster-whisper", "rapidocr-onnxruntime", "mss"]
+dependencies = ["mcp>=2", "numpy", "pillow", "opencv-python-headless>=4.8,<5", "faster-whisper", "rapidocr-onnxruntime", "mss", "playwright"]
 
 [project.scripts]
 sentidos = "sentidos.servidor:main"

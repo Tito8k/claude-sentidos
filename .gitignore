@@ -6,3 +6,6 @@ __pycache__/
 benchmark/datos/*.webm
 benchmark/datos/*.mp4
 benchmark/datos/*.vtt
+pruebas/.perfil_prueba/
+benchmark/.perfil_bench/
+benchmark/web/*.html

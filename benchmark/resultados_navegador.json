@@ -1,0 +1,30 @@
+{
+ "Hacker News": {
+  "texto_e_indice": 2058,
+  "solo_indice": 997,
+  "captura_pantalla": 1536,
+  "captura_pagina_entera": 2470,
+  "controles": 166
+ },
+ "NASA SVS": {
+  "texto_e_indice": 2425,
+  "solo_indice": 794,
+  "captura_pantalla": 1536,
+  "captura_pagina_entera": 9189,
+  "controles": 71
+ },
+ "Docs de Python": {
+  "texto_e_indice": 2677,
+  "solo_indice": 1006,
+  "captura_pantalla": 1536,
+  "captura_pagina_entera": 37242,
+  "controles": 343
+ },
+ "Wikipedia (artículo)": {
+  "texto_e_indice": 2677,
+  "solo_indice": 1004,
+  "captura_pantalla": 1536,
+  "captura_pagina_entera": 17970,
+  "controles": 675
+ }
+}

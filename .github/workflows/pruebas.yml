@@ -13,4 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
+      - run: python -m playwright install --with-deps chromium
       - run: python pruebas/prueba_rapida.py
+      - run: python pruebas/prueba_navegador.py

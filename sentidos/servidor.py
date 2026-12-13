@@ -6,7 +6,7 @@ Claude solo «mira» (Read de la ruta, o la herramienta `ver`) cuando los númer
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver import Image as ImagenMCP
 
-from . import oidos, ojos, video
+from . import buscar as _buscar, navegador as _nav, oidos, ojos, video
 
 mcp = MCPServer(
     "sentidos",
@@ -124,6 +124,80 @@ def entender_video(ruta: str, idioma: str = "es", modelo: str = "small", max_cla
 def fotograma(ruta: str, segundo: float) -> dict:
     """Un fotograma exacto de un vídeo."""
     return video.fotograma(ruta, segundo)
+
+
+# ------------------------------------------------------------------------------------ NAVEGADOR y BÚSQUEDA
+@mcp.tool()
+def buscar_web(consultas: list[str], n: int = 8) -> dict:
+    """Búsqueda web rapidísima: hasta 10 consultas EN PARALELO; devuelve título, URL y fragmento (sin imágenes)."""
+    return _buscar.buscar(consultas, n)
+
+
+@mcp.tool()
+def web_iniciar_sesion(url: str) -> dict:
+    """Abre el navegador de la IA VISIBLE en la página de login para que el usuario entre UNA vez; la sesión queda en
+    el perfil propio y después la IA opera sola. No toca otros navegadores ni escribe contraseñas."""
+    return _nav.iniciar_sesion(url)
+
+
+@mcp.tool()
+def web_abrir(url: str, con_texto: bool = True) -> dict:
+    """Abre una URL: devuelve texto + índice NUMERADO de controles + tokens_aprox vs tokens_si_fuera_captura."""
+    return _nav.abrir(url, con_texto)
+
+
+@mcp.tool()
+def web_leer(con_texto: bool = True, solo_cambios: bool = False, max_controles: int = 120) -> dict:
+    """Relee la página. solo_cambios=True devuelve solo las líneas nuevas desde la última lectura (lo más barato)."""
+    return _nav.leer(con_texto, solo_cambios, max_controles)
+
+
+@mcp.tool()
+def web_clic(n: int, solo_cambios: bool = True) -> dict:
+    """Clic en el control n del índice; devuelve lo que cambió (o la página nueva)."""
+    return _nav.clic(n, True, solo_cambios)
+
+
+@mcp.tool()
+def web_escribir(n: int, texto: str, enter: bool = False) -> dict:
+    """Escribe texto en el campo n; enter=True para enviar. (Contraseñas: las escribe el usuario.)"""
+    return _nav.escribir(n, texto, enter)
+
+
+@mcp.tool()
+def web_seleccionar(n: int, opcion: str) -> dict:
+    """Elige una opción (texto o valor) en el desplegable n."""
+    return _nav.seleccionar(n, opcion)
+
+
+@mcp.tool()
+def web_tecla(nombre: str) -> dict:
+    """Pulsa una tecla en la página: Enter, Escape, Tab, PageDown, ArrowDown…"""
+    return _nav.tecla(nombre)
+
+
+@mcp.tool()
+def web_atras() -> dict:
+    """Vuelve a la página anterior."""
+    return _nav.atras()
+
+
+@mcp.tool()
+def web_buscar_en_pagina(consulta: str, contexto: int = 1) -> dict:
+    """Busca texto en la página actual y devuelve solo las líneas que coinciden (para páginas largas)."""
+    return _nav.buscar_en_pagina(consulta, contexto)
+
+
+@mcp.tool()
+def web_captura(pagina_entera: bool = False) -> dict:
+    """Captura reducida de la página: solo cuando el texto no basta (gráficos, mapas, captchas visuales)."""
+    return _nav.captura(pagina_entera)
+
+
+@mcp.tool()
+def web_sesiones() -> dict:
+    """Dominios con sesión guardada en el perfil del navegador de la IA (sin mostrar cookies)."""
+    return _nav.sesiones()
 
 
 def main():

@@ -3,7 +3,7 @@
 Enlace: https://github.com/<usuario>/claude-sentidos
 
 ## Hacker News (Show HN) — en inglés
-**Title:** Show HN: claude-sentidos – local eyes and ears for Claude (20× fewer tokens than native video)
+**Title:** Show HN: claude-sentidos – local eyes, ears and a token-efficient browser for Claude (MCP)
 
 **Text:**
 I built an MCP server that gives Claude (or any MCP client) cheap "eyes and ears". Heavy lifting runs locally —
@@ -13,6 +13,10 @@ compact JSON plus one contact sheet instead of hundreds of frames.
 Benchmark on a 3-minute NASA interview (public domain, official subtitles as reference): two independent judge agents
 answered 24/24 questions with the sentidos output (2,640 input tokens) vs 4/24 with 12 full-size frames (14,748 tokens);
 exact McNemar p = 1.9e-6. Native 1-fps video ingestion would be ~54k tokens. WER ≈ 5% fully offline.
+
+It also ships an AI browser: pages arrive as exact text plus a numbered index of links/buttons/fields, the model
+acts by number (click 7) and then gets only what changed; you log in once per site in its own persistent profile (it
+never reads other browsers' cookies or types passwords). Plus parallel web search (up to 10 queries at once).
 
 macOS + Windows, MIT. Limitations are listed honestly in benchmark/README.md (n is small: one video, English, one speaker).
 Feedback welcome — especially harder benchmarks.
@@ -24,7 +28,7 @@ Body: same as HN, plus install: `git clone … && ./instalar.sh` (macOS) or `ins
 Claude Code with `claude mcp add`. Benchmark is reproducible: `python benchmark/descargar_datos.py && python benchmark/medir.py`.
 
 ## X / Twitter — en español
-Le di a Claude ojos y oídos locales 👁️👂
+Le di a Claude ojos, oídos y un navegador propio 👁️👂🌐
 claude-sentidos: servidor MCP que analiza imagen, voz y vídeo en tu equipo y le pasa solo lo esencial.
 📊 24/24 vs 4/24 respuestas · ~20× menos tokens que vídeo nativo · 100 % local · macOS y Windows · MIT
 <enlace> (adjuntar docs/benchmark.png)
