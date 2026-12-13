@@ -171,6 +171,12 @@ def web_seleccionar(n: int, opcion: str) -> dict:
 
 
 @mcp.tool()
+def web_subir_archivo(n: int, rutas: list[str]) -> dict:
+    """Adjunta archivos locales al campo de archivo n (o al botón que abre el selector)."""
+    return _nav.subir_archivo(n, rutas)
+
+
+@mcp.tool()
 def web_tecla(nombre: str) -> dict:
     """Pulsa una tecla en la página: Enter, Escape, Tab, PageDown, ArrowDown…"""
     return _nav.tecla(nombre)

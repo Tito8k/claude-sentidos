@@ -15,7 +15,7 @@ from . import buscar, navegador
 PUERTO = int(os.environ.get("SENTIDOS_PUERTO", "8765"))
 TOKEN_RUTA = os.path.expanduser("~/.cache/claude-sentidos/puente.token")
 FUNCIONES = {"abrir": navegador.abrir, "leer": navegador.leer, "clic": navegador.clic, "escribir": navegador.escribir,
-             "seleccionar": navegador.seleccionar, "tecla": navegador.tecla, "atras": navegador.atras,
+             "seleccionar": navegador.seleccionar, "subir_archivo": navegador.subir_archivo, "tecla": navegador.tecla, "atras": navegador.atras,
              "buscar_en_pagina": navegador.buscar_en_pagina, "captura": navegador.captura,
              "iniciar_sesion": navegador.iniciar_sesion, "sesiones": navegador.sesiones, "buscar": buscar.buscar}
 

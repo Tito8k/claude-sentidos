@@ -191,6 +191,30 @@ def seleccionar(n: int, opcion: str) -> dict:
     return _motor.ejecutar(f())
 
 
+def subir_archivo(n: int, rutas) -> dict:
+    """Adjunta uno o varios archivos locales al campo de archivo n (o al botón que abre el selector de archivos)."""
+    rutas = [rutas] if isinstance(rutas, str) else list(rutas)
+    for r in rutas:
+        if not os.path.isfile(os.path.expanduser(r)):
+            return {"error": "no existe el archivo " + r}
+    rutas = [os.path.expanduser(r) for r in rutas]
+
+    async def f():
+        pag = await _pag()
+        el = await _elemento(pag, n)
+        if el is None:
+            return {"error": "no existe el control %d" % n}
+        if (await el.get_attribute("type") or "") == "file":
+            await el.set_input_files(rutas)
+        else:
+            async with pag.expect_file_chooser(timeout=8000) as fc:
+                await el.click()
+            await (await fc.value).set_files(rutas)
+        await _esperar(pag)
+        return await _resumen(pag, con_texto=True, solo_cambios=True)
+    return _motor.ejecutar(f())
+
+
 def tecla(nombre: str) -> dict:
     """Pulsa una tecla en la página (Enter, Escape, Tab, PageDown, ArrowDown…)."""
     async def f():
