@@ -1,7 +1,7 @@
 # claude-sentidos 👁️👂
 
-**Ojos y oídos locales y económicos para Claude.** Un servidor MCP para macOS que hace el análisis pesado de imagen,
-texto en pantalla, audio, voz y vídeo **en tu Mac** (OpenCV, Apple Vision, Apple Speech, ffmpeg) y le entrega a Claude
+**Ojos y oídos locales y económicos para Claude.** Un servidor MCP para **macOS y Windows** que hace el análisis pesado de
+imagen, texto en pantalla, audio, voz y vídeo **en tu equipo** (OpenCV, Whisper, Apple Vision / RapidOCR) y le entrega a Claude
 **números y resúmenes compactos** en lugar de montones de píxeles.
 
 > *Eyes and ears for Claude, computed locally: screen capture, OCR, image diff/similarity, audio analysis,
