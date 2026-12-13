@@ -1,0 +1,339 @@
+{
+ "duracion_s": 187.55,
+ "transcripcion": "Well, the commercial crew program is working with the aerospace industry to launch astronauts on American rockets from American soil to and from the International Space Station. And the goal of the program is to have safe, reliable, and cost-effective transportation to and from the ISS. That'll allow additional research time. It saves NASA a substantial amount of money because there's competition. These are fixed price contracts. And the flight that we're about to have is the fourth with NASA astronauts on a SpaceX vehicle. Well, when NASA partners with companies like SpaceX and Boeing, it's opening space to more people, more science, more commercial opportunities. NASA's goal is to be just one of the many customers of these companies that it can provide human transportation orbit. And we're already seeing other providers book commercial missions with private passengers. We set out on this path over 10 years ago. It's exciting to see the vision start to soar. Well, with Boeing and SpaceX and their human missions to and from the International Space Station carrying four astronauts apiece, it's going to expand the number of crew members at the ISS. And that will effectively double the amount of crew time that we can devote to research, technology, possible only in the International Space Station's unique, almost zero-gravity environment. The station is critical for NASA to understand and overcome the challenges of long-duration spaceflight. And we are having astronauts stay there for a long term because we're getting ready to send them to the moon for long-duration missions and then think, when we go to Mars, it's going to be a long time getting there on the surface and getting back. Check out nasa.gov for updates on NASA's SpaceX Crew 3 mission.",
+ "frases": [
+  {
+   "ini": 10.06,
+   "fin": 17.94,
+   "texto": "Well, the commercial crew program is working with the aerospace industry to launch astronauts"
+  },
+  {
+   "ini": 18.3,
+   "fin": 26.08,
+   "texto": "on American rockets from American soil to and from the International Space Station."
+  },
+  {
+   "ini": 26.46,
+   "fin": 33.84,
+   "texto": "And the goal of the program is to have safe, reliable, and cost-effective transportation"
+  },
+  {
+   "ini": 33.84,
+   "fin": 35.7,
+   "texto": "to and from the ISS."
+  },
+  {
+   "ini": 36.84,
+   "fin": 40.1,
+   "texto": "That'll allow additional research time."
+  },
+  {
+   "ini": 40.32,
+   "fin": 44.62,
+   "texto": "It saves NASA a substantial amount of money because there's competition."
+  },
+  {
+   "ini": 45.08,
+   "fin": 46.84,
+   "texto": "These are fixed price contracts."
+  },
+  {
+   "ini": 48.16,
+   "fin": 58.78,
+   "texto": "And the flight that we're about to have is the fourth with NASA astronauts on a SpaceX vehicle."
+  },
+  {
+   "ini": 64.86,
+   "fin": 70.02,
+   "texto": "Well, when NASA partners with companies like SpaceX and Boeing,"
+  },
+  {
+   "ini": 70.02,
+   "fin": 76.3,
+   "texto": "it's opening space to more people, more science, more commercial opportunities."
+  },
+  {
+   "ini": 77.3,
+   "fin": 86.72,
+   "texto": "NASA's goal is to be just one of the many customers of these companies that it can provide human transportation orbit."
+  },
+  {
+   "ini": 87.58,
+   "fin": 93.86,
+   "texto": "And we're already seeing other providers book commercial missions with private passengers."
+  },
+  {
+   "ini": 95.04,
+   "fin": 99.06,
+   "texto": "We set out on this path over 10 years ago."
+  },
+  {
+   "ini": 99.74,
+   "fin": 104.76,
+   "texto": "It's exciting to see the vision start to soar."
+  },
+  {
+   "ini": 110.3,
+   "fin": 121.0,
+   "texto": "Well, with Boeing and SpaceX and their human missions to and from the International Space Station carrying four astronauts apiece,"
+  },
+  {
+   "ini": 121.08,
+   "fin": 125.18,
+   "texto": "it's going to expand the number of crew members at the ISS."
+  },
+  {
+   "ini": 125.18,
+   "fin": 132.9,
+   "texto": "And that will effectively double the amount of crew time that we can devote to research, technology,"
+  },
+  {
+   "ini": 133.74,
+   "fin": 143.32,
+   "texto": "possible only in the International Space Station's unique, almost zero-gravity environment."
+  },
+  {
+   "ini": 144.6,
+   "fin": 152.46,
+   "texto": "The station is critical for NASA to understand and overcome the challenges of long-duration spaceflight."
+  },
+  {
+   "ini": 153.46,
+   "fin": 164.24,
+   "texto": "And we are having astronauts stay there for a long term because we're getting ready to send them to the moon"
+  },
+  {
+   "ini": 164.24,
+   "fin": 173.62,
+   "texto": "for long-duration missions and then think, when we go to Mars, it's going to be a long time getting there on the surface and getting back."
+  },
+  {
+   "ini": 179.98,
+   "fin": 186.6,
+   "texto": "Check out nasa.gov for updates on NASA's SpaceX Crew 3 mission."
+  }
+ ],
+ "motor_voz": "faster-whisper-small",
+ "habla": {
+  "palabras": 296,
+  "palabras_por_minuto": 94.7,
+  "pausas_largas": [
+   [
+    35.7,
+    1.1
+   ],
+   [
+    46.8,
+    1.3
+   ],
+   [
+    58.8,
+    6.1
+   ],
+   [
+    76.3,
+    1.0
+   ],
+   [
+    86.7,
+    0.9
+   ],
+   [
+    93.9,
+    1.2
+   ],
+   [
+    104.8,
+    5.5
+   ],
+   [
+    132.9,
+    0.8
+   ],
+   [
+    143.3,
+    1.3
+   ],
+   [
+    152.5,
+    1.0
+   ],
+   [
+    173.6,
+    6.4
+   ]
+  ],
+  "confianza_media": 0.95,
+  "palabras_dudosas": [
+   "That'll",
+   "We",
+   "And"
+  ]
+ },
+ "audio": {
+  "dbfs_medio": -43.7,
+  "dbfs_max": -11.4,
+  "silencios_s": [
+   [
+    0.0,
+    10.4
+   ],
+   [
+    21.4,
+    22.1
+   ],
+   [
+    26.2,
+    27.3
+   ],
+   [
+    32.6,
+    33.2
+   ],
+   [
+    36.1,
+    37.3
+   ],
+   [
+    47.2,
+    48.5
+   ],
+   [
+    50.4,
+    51.0
+   ],
+   [
+    56.1,
+    56.6
+   ],
+   [
+    58.9,
+    65.2
+   ],
+   [
+    70.3,
+    70.8
+   ],
+   [
+    86.8,
+    87.9
+   ],
+   [
+    94.1,
+    95.5
+   ],
+   [
+    99.2,
+    100.2
+   ],
+   [
+    104.7,
+    110.4
+   ],
+   [
+    125.6,
+    126.3
+   ],
+   [
+    136.1,
+    136.6
+   ],
+   [
+    144.1,
+    144.6
+   ],
+   [
+    148.7,
+    149.6
+   ],
+   [
+    152.4,
+    153.7
+   ],
+   [
+    158.4,
+    159.4
+   ],
+   [
+    167.1,
+    167.6
+   ],
+   [
+    168.9,
+    169.6
+   ],
+   [
+    173.7,
+    180.2
+   ],
+   [
+    186.7,
+    187.5
+   ]
+  ],
+  "frecuencia_dominante_hz": 214.8
+ },
+ "enfasis_s": [
+  11,
+  19,
+  39,
+  66,
+  68,
+  69,
+  71,
+  72,
+  73,
+  74,
+  75,
+  79,
+  80,
+  81,
+  111
+ ],
+ "cara": {
+  "presente_pct": 86.7,
+  "personas_max": 3,
+  "posicion_media": [
+   0.51,
+   0.47
+  ],
+  "tamaño_medio_pct_cuadro": 10.8,
+  "plano": "plano medio"
+ },
+ "movimiento_medio": 1.6,
+ "cortes_de_escena_s": [],
+ "texto_en_pantalla": [
+  {
+   "t": 0.0,
+   "texto": [
+    "Interview with:",
+    "Bill Nelson",
+    "NASA Administrator",
+    "TRT: 3:07"
+   ]
+  },
+  {
+   "t": 37.6,
+   "texto": [
+    "gov",
+    "nasa",
+    "nasa.gov",
+    "nasa.gov",
+    "nasa.g",
+    "NATIO."
+   ]
+  },
+  {
+   "t": 60.03,
+   "texto": [
+    "How is NASA's work on this",
+    "Commercial Crew Program making it",
+    "possible that anyone could fly to space",
+    "one day?"
+   ]
+  }
+ ],
+ "hoja_fotogramas": "/Users/alberto/.cache/claude-sentidos/salida/hoja_1797200542150.jpg",
+ "tokens_para_mirar_hoja": 1061,
+ "segundos_de_proceso": 55.9
+}

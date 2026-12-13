@@ -10,20 +10,29 @@ import wave
 import numpy as np
 from PIL import Image
 
-from . import nativo
+from . import motores, nativo
 from .ojos import _ruta, tokens_estimados
 
 
 def dispositivos() -> str:
     """Lista los micrófonos que ve ffmpeg (avfoundation)."""
-    r = subprocess.run([nativo.ffmpeg(), "-hide_banner", "-f", "avfoundation", "-list_devices", "true", "-i", ""],
+    fmt = "dshow" if motores.ES_WIN else "avfoundation"
+    r = subprocess.run([nativo.ffmpeg(), "-hide_banner", "-f", fmt, "-list_devices", "true", "-i", "dummy" if motores.ES_WIN else ""],
                        capture_output=True, text=True)
-    return "\n".join(l.split("] ", 1)[-1] for l in r.stderr.splitlines() if "AVFoundation" in l)
+    return "\n".join(l.split("] ", 1)[-1] for l in r.stderr.splitlines() if ("AVFoundation" in l or "dshow" in l or "(audio)" in l))
 
 
 def a_wav(ruta: str, sr: int = 16000) -> str:
     """Cualquier audio/vídeo → WAV mono 16 kHz (lo que necesitan el análisis y la transcripción)."""
     out = _ruta("audio", "wav")
+    try:
+        nativo.ffmpeg()
+    except RuntimeError:                                                     # sin ffmpeg: PyAV
+        x = motores.decodificar_audio(ruta, sr)
+        with wave.open(out, "w") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+            w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        return out
     r = subprocess.run([nativo.ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", "-i", ruta, "-vn", "-ac", "1", "-ar", str(sr), out],
                        capture_output=True, text=True)
     if r.returncode != 0:
@@ -34,7 +43,8 @@ def a_wav(ruta: str, sr: int = 16000) -> str:
 def grabar(segundos: float = 10, microfono: str = "0") -> dict:
     """Graba del micrófono N (ver dispositivos()). macOS pedirá permiso de Micrófono la primera vez."""
     out = _ruta("grabacion", "wav")
-    r = subprocess.run([nativo.ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", "-f", "avfoundation", "-i", ":" + str(microfono),
+    entrada = ["-f", "dshow", "-i", "audio=" + str(microfono)] if motores.ES_WIN else ["-f", "avfoundation", "-i", ":" + str(microfono)]
+    r = subprocess.run([nativo.ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", *entrada,
                         "-t", str(segundos), "-ac", "1", "-ar", "16000", out], capture_output=True, text=True, timeout=segundos + 30)
     if r.returncode != 0 or not os.path.exists(out):
         return {"error": "no se pudo grabar (¿permiso de Micrófono para la terminal?): " + r.stderr[-300:]}
@@ -43,7 +53,8 @@ def grabar(segundos: float = 10, microfono: str = "0") -> dict:
 
 def _leer(ruta: str):
     if not ruta.lower().endswith(".wav"):
-        ruta = a_wav(ruta)
+        x = motores.decodificar_audio(ruta)                                 # PyAV: sin ffmpeg externo
+        return x, 16000, ruta
     with wave.open(ruta) as w:
         sr, n, ch, ancho = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
         x = np.frombuffer(w.readframes(n), dtype={1: np.int8, 2: np.int16, 4: np.int32}[ancho]).astype(np.float32)
@@ -97,7 +108,6 @@ def analizar(ruta: str, espectrograma: bool = True) -> dict:
     return res
 
 
-def transcribir(ruta: str, idioma: str = "es-ES") -> dict:
-    """Voz → texto con tiempos por palabra, en el dispositivo (Apple Speech; sin nube, sin costo)."""
-    wav = ruta if ruta.lower().endswith(".wav") else a_wav(ruta)
-    return nativo.ejecutar_json("transcribir", wav, idioma, timeout=900)
+def transcribir(ruta: str, idioma: str = "es", modelo: str = "small", motor: str = "whisper") -> dict:
+    """Voz → texto con tiempos por palabra, 100 % local (faster-whisper; motor='apple' usa Apple Speech en macOS)."""
+    return motores.transcribir(ruta, idioma, modelo, motor)

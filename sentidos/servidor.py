@@ -39,9 +39,9 @@ def describir(ruta: str, ocr: bool = True) -> dict:
 
 
 @mcp.tool()
-def leer_texto(ruta: str, idiomas: str = "es-ES,en-US") -> dict:
-    """OCR local (Apple Vision): líneas con confianza y caja en píxeles."""
-    return ojos.leer_texto(ruta, idiomas)
+def leer_texto(ruta: str, idiomas: str = "es-ES,en-US", motor: str = "auto") -> dict:
+    """OCR local (Apple Vision en macOS, RapidOCR en Windows): líneas con confianza y caja en píxeles."""
+    return ojos.leer_texto(ruta, idiomas, motor)
 
 
 @mcp.tool()
@@ -100,15 +100,24 @@ def analizar_audio(ruta: str, espectrograma: bool = False) -> dict:
 
 
 @mcp.tool()
-def transcribir(ruta: str, idioma: str = "es-ES") -> dict:
-    """Voz → texto con tiempos por palabra, en el dispositivo (Apple Speech, sin nube)."""
-    return oidos.transcribir(ruta, idioma)
+def transcribir(ruta: str, idioma: str = "es", modelo: str = "small", motor: str = "whisper") -> dict:
+    """Voz (audio o vídeo) → texto con tiempos por palabra, 100 % local con Whisper (modelo tiny/base/small/medium).
+    motor='apple' usa Apple Speech en macOS."""
+    return oidos.transcribir(ruta, idioma, modelo, motor)
 
 
 @mcp.tool()
 def analizar_video(ruta: str, max_clave: int = 12) -> dict:
     """Vídeo → movimiento por segundo, cortes de escena, hoja de fotogramas clave y mapa de calor del movimiento."""
     return video.analizar(ruta, max_clave)
+
+
+@mcp.tool()
+def entender_video(ruta: str, idioma: str = "es", modelo: str = "small", max_clave: int = 8, vocabulario: str = "") -> dict:
+    """TODO-EN-UNO para un vídeo (ideal: persona hablando): transcripción con tiempos, palabras/min, pausas, énfasis,
+    cara (presencia, plano, posición), movimiento, cortes, texto en pantalla y UNA hoja de fotogramas clave.
+    `vocabulario`: nombres propios o jerga para que la transcripción los acierte."""
+    return video.entender(ruta, idioma, modelo, max_clave, vocabulario)
 
 
 @mcp.tool()

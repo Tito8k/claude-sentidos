@@ -1,0 +1,142 @@
+{
+ "video": "NASA SVS 13943 · Nelson_Canned (3:07, 1280×720)",
+ "wer": {
+  "tiny": {
+   "wer_pct": 5.07,
+   "ic95": [
+    2.78,
+    7.37
+   ],
+   "segundos": 14.4,
+   "palabras": 297
+  },
+  "base": {
+   "wer_pct": 6.76,
+   "ic95": [
+    4.5,
+    8.72
+   ],
+   "segundos": 12.1,
+   "palabras": 299
+  },
+  "small": {
+   "wer_pct": 5.07,
+   "ic95": [
+    2.4,
+    7.93
+   ],
+   "segundos": 28.2,
+   "palabras": 296
+  },
+  "distil-large-v3": {
+   "wer_pct": 5.74,
+   "ic95": [
+    3.6,
+    8.47
+   ],
+   "segundos": 62.0,
+   "palabras": 299
+  }
+ },
+ "costos": {
+  "A_sentidos (JSON + hoja)": 2640,
+  "A_sentidos solo JSON": 1579,
+  "B_ciego 12 fotogramas 1280x720 (sin audio)": 14748,
+  "B_ciego 1 fps 1280x720 (sin audio)": 229823,
+  "Nativo estilo Gemini 1 fps·258 + audio 32/s": 54389
+ },
+ "jurados": {
+  "J1_A": {
+   "aciertos": 12,
+   "de": 12,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "suficiencia": 9
+  },
+  "J1_B": {
+   "aciertos": 2,
+   "de": 12,
+   "vector": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "suficiencia": 3
+  },
+  "J2_A": {
+   "aciertos": 12,
+   "de": 12,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "suficiencia": 9
+  },
+  "J2_B": {
+   "aciertos": 2,
+   "de": 12,
+   "vector": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "suficiencia": 2
+  }
+ },
+ "mcnemar": {
+  "A_si_B_no": 20,
+  "B_si_A_no": 0,
+  "p_exacto": 1.9073486328125e-06
+ },
+ "tokens_reales_jurados": {
+  "A": [
+   36934,
+   37002
+  ],
+  "B": [
+   47549,
+   47586
+  ],
+  "nota": "tokens totales del agente (incluye su carga fija); misma tarea, mismo modelo"
+ }
+}

@@ -1,0 +1,14 @@
+[
+ {"id": 1, "q": "¿Quién habla y qué cargo tiene?", "oro": ["bill nelson", "administrador|administrator"]},
+ {"id": 2, "q": "¿De qué programa de NASA habla?", "oro": ["commercial crew|tripulación comercial|tripulacion comercial"]},
+ {"id": 3, "q": "¿Cuál es el objetivo del programa según él (tres adjetivos del transporte)?", "oro": ["safe|segur", "reliable|confiable|fiable", "cost"]},
+ {"id": 4, "q": "¿Por qué ahorra dinero a NASA?", "oro": ["competen|competition", "fix|fij"]},
+ {"id": 5, "q": "¿Qué número de vuelo con astronautas de NASA en un vehículo de SpaceX es el que viene?", "oro": ["cuart|fourth|4"]},
+ {"id": 6, "q": "¿Qué dos empresas nombra?", "oro": ["spacex", "boeing"]},
+ {"id": 7, "q": "¿Cuántos astronautas lleva cada misión?", "oro": ["cuatro|four|4"]},
+ {"id": 8, "q": "¿Qué pasará con el tiempo de tripulación dedicado a investigación?", "oro": ["dupl|doubl"]},
+ {"id": 9, "q": "¿Qué destinos futuros menciona?", "oro": ["luna|moon", "marte|mars"]},
+ {"id": 10, "q": "¿Dónde invita a seguir las novedades y de qué misión?", "oro": ["nasa.gov", "crew.?3|crew-3|tripulación 3"]},
+ {"id": 11, "q": "¿Qué texto aparece en pantalla al principio del vídeo?", "oro": ["interview|entrevista", "nelson"]},
+ {"id": 12, "q": "¿Cómo está encuadrado el que habla (plano y número de personas en cuadro)?", "oro": ["medio|medium|cintura|pecho", "una|1|solo|one"]}
+]

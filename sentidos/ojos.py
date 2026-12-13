@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from . import nativo
+from . import motores, nativo
 
 SALIDA = os.path.expanduser(os.environ.get("SENTIDOS_SALIDA", "~/.cache/claude-sentidos/salida"))
 
@@ -46,14 +46,25 @@ def _ventanas() -> list:
 
 def ventanas() -> list:
     """Ventanas visibles: app, título, id y posición (para capturar solo una)."""
-    return _ventanas()
+    return motores.ventanas_windows() if motores.ES_WIN else _ventanas()
 
 
 def capturar(app: str | None = None, titulo: str | None = None, region: tuple | None = None, lado_max: int = 1280) -> dict:
     """Captura la pantalla, una ventana (por app/título) o una región x,y,w,h. Devuelve ruta reducida + datos."""
     destino = _ruta("captura")
-    cmd = ["screencapture", "-x", "-o"]
     info = {}
+    if not motores.ES_MAC:
+        if app or titulo:
+            cand = [w for w in ventanas() if (not titulo or titulo.lower() in w["titulo"].lower()) and (not app or app.lower() in w["titulo"].lower())]
+            if not cand:
+                return {"error": "no hay ventana visible que coincida", "ventanas": [w["titulo"] for w in ventanas()][:20]}
+            w = max(cand, key=lambda w: w["ancho"] * w["alto"])
+            region, info["ventana"] = (w["x"], w["y"], w["ancho"], w["alto"]), w
+        motores.capturar_mss(destino, region)
+        info.update(reducir(destino, lado_max))
+        info["original_ruta"] = destino
+        return info
+    cmd = ["screencapture", "-x", "-o"]
     if app or titulo:
         cand = [w for w in _ventanas() if (not app or app.lower() in w["app"].lower()) and (not titulo or titulo.lower() in w["titulo"].lower())]
         if not cand:
@@ -91,14 +102,14 @@ def describir(ruta: str, ocr: bool = True) -> dict:
            "nitidez": round(float(cv2.Laplacian(g, cv2.CV_64F).var()), 1),
            "densidad_bordes_pct": round(100 * float((bordes > 0).mean()), 2), "colores": colores}
     if ocr:
-        t = nativo.ejecutar_json("ocr", ruta)
+        t = motores.ocr(ruta)
         res["texto"] = [l["texto"] for l in t.get("lineas", [])]
     return res
 
 
-def leer_texto(ruta: str, idiomas: str = "es-ES,en-US") -> dict:
-    """OCR local con Apple Vision: líneas, confianza y caja (x, y, ancho, alto) en píxeles."""
-    return nativo.ejecutar_json("ocr", ruta, idiomas)
+def leer_texto(ruta: str, idiomas: str = "es-ES,en-US", motor: str = "auto") -> dict:
+    """OCR local (Apple Vision en macOS, RapidOCR en Windows/Linux): líneas, confianza y caja en píxeles."""
+    return motores.ocr(ruta, idiomas, motor)
 
 
 def diferencias(a: str, b: str, umbral: int = 25, min_area: int = 30) -> dict:
@@ -156,7 +167,8 @@ def hoja_contacto(rutas: list, columnas: int = 4, ancho: int = 1400, titulos: li
         return {"error": "sin imágenes"}
     filas = math.ceil(len(ims) / columnas)
     celda = ancho // columnas
-    alto_c = int(celda * 0.75)
+    aspecto = float(np.median([im.height / im.width for im in ims]))     # celdas con la proporción real: sin blanco pagado
+    alto_c = int(celda * aspecto) + 6
     hoja = Image.new("RGB", (ancho, filas * (alto_c + 22)), "white")
     d = ImageDraw.Draw(hoja)
     try:

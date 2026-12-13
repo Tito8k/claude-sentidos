@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.egg-info/
 .cache/
+benchmark/datos/*.webm
+benchmark/datos/*.mp4
+benchmark/datos/*.vtt

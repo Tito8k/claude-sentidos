@@ -1,0 +1,14 @@
+{"jurado":"J2","brazo":"A","respuestas":[
+{"id":1,"respuesta":"Bill Nelson, Administrador de la NASA (rótulo inicial: 'Bill Nelson, NASA Administrator').","confianza":97},
+{"id":2,"respuesta":"El Commercial Crew Program (Programa de Tripulación Comercial) de la NASA.","confianza":97},
+{"id":3,"respuesta":"Transporte seguro, fiable (reliable) y rentable (cost-effective) desde y hacia la ISS.","confianza":95},
+{"id":4,"respuesta":"Porque hay competencia entre empresas y los contratos son de precio fijo.","confianza":95},
+{"id":5,"respuesta":"El cuarto vuelo con astronautas de la NASA en un vehículo de SpaceX.","confianza":93},
+{"id":6,"respuesta":"SpaceX y Boeing.","confianza":97},
+{"id":7,"respuesta":"Cuatro astronautas por misión (cada una).","confianza":95},
+{"id":8,"respuesta":"Se duplicará efectivamente (el tiempo de tripulación dedicado a investigación y tecnología).","confianza":93},
+{"id":9,"respuesta":"La Luna (misiones de larga duración) y Marte; además el espacio a más clientes comerciales/pasajeros privados.","confianza":88},
+{"id":10,"respuesta":"En nasa.gov, para novedades de la misión SpaceX Crew 3 de la NASA (la transcripción dice 'Crew 3', posible error de reconocimiento).","confianza":88},
+{"id":11,"respuesta":"'Interview with: Bill Nelson, NASA Administrator, TRT: 3:07' sobre fondo negro.","confianza":97},
+{"id":12,"respuesta":"Plano medio (busto), una sola persona en cuadro, centrado, ante fondo con logos nasa.gov y bandera.","confianza":88}
+],"suficiencia_material_1a10":9,"comentario":"Material casi suficiente: transcripción con tiempos, texto en pantalla y hoja de fotogramas cubren todo. El JSON dice personas_max 3 (probable falso positivo); la hoja muestra una sola persona. Posible error de ASR en 'Crew 3'. Faltó confirmación del número de misión; sobró estadística de audio."}

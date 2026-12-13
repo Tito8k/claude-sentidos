@@ -49,7 +49,8 @@ paso("similitud", lambda: ojos.similitud(a, b))
 paso("hoja_contacto", lambda: ojos.hoja_contacto([a, b, a, b]))
 paso("recortar", lambda: ojos.recortar(a, 100, 100, 200, 200))
 paso("rejilla", lambda: ojos.rejilla(a))
-paso("ventanas", lambda: ojos.ventanas())
+if os.environ.get("CI") is None:                                         # en CI no hay escritorio
+    paso("ventanas", lambda: ojos.ventanas())
 
 # audio: 1 s de tono 440 Hz, 1 s de silencio, un golpe
 sr = 16000
@@ -63,11 +64,18 @@ au = paso("analizar_audio", lambda: oidos.analizar(wav))
 assert au and abs(au["frecuencia_dominante_hz"] - 440) < 5, au
 assert au["silencios_s"], au
 
-# voz generada con `say` → transcripción local
-aiff = os.path.join(tmp, "voz.aiff")
-subprocess.run(["say", "-v", "Paulina", "-o", aiff, "Hola, esta es una prueba de los oídos de Claude"], check=False)
+# voz generada con el TTS del sistema (say en macOS, System.Speech en Windows) → transcripción local
+aiff = os.path.join(tmp, "voz.aiff" if sys.platform == "darwin" else "voz.wav")
+frase = "Hola, esta es una prueba de los oídos de Claude"
+if sys.platform == "darwin":
+    subprocess.run(["say", "-v", "Paulina", "-o", aiff, frase], check=False)
+elif sys.platform.startswith("win"):
+    ps = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+          "$s.SetOutputToWaveFile('%s'); $s.Speak('%s'); $s.Dispose()" % (aiff, frase))
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False)
 if os.path.exists(aiff):
-    tr = paso("transcribir", lambda: oidos.transcribir(aiff))
+    tr = paso("transcribir", lambda: oidos.transcribir(aiff, "es", "base"))
+    paso("ocr_rapidocr", lambda: ojos.leer_texto(a, motor="rapidocr"))
     print("transcripción:", json.dumps(tr, ensure_ascii=False)[:200])
 
 # vídeo: 3 s, un cuadrado que se mueve y un corte de escena

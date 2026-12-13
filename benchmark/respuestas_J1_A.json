@@ -1,0 +1,15 @@
+{"jurado":"J1","brazo":"A","respuestas":[
+{"id":1,"respuesta":"Bill Nelson, administrador de la NASA (NASA Administrator), según el rótulo en pantalla.","confianza":95},
+{"id":2,"respuesta":"Del Programa de Tripulación Comercial (Commercial Crew Program).","confianza":95},
+{"id":3,"respuesta":"Seguro, confiable y rentable (safe, reliable, cost-effective) hacia y desde la ISS.","confianza":95},
+{"id":4,"respuesta":"Porque hay competencia y son contratos de precio fijo.","confianza":95},
+{"id":5,"respuesta":"El cuarto vuelo con astronautas de NASA en un vehículo de SpaceX (fourth).","confianza":90},
+{"id":6,"respuesta":"SpaceX y Boeing.","confianza":95},
+{"id":7,"respuesta":"Cuatro astronautas cada una (four apiece).","confianza":95},
+{"id":8,"respuesta":"Se duplicará efectivamente (double) el tiempo de tripulación dedicado a investigación.","confianza":95},
+{"id":9,"respuesta":"La Luna (misiones de larga duración) y Marte.","confianza":95},
+{"id":10,"respuesta":"En nasa.gov, sobre la misión SpaceX Crew 3 de la NASA.","confianza":90},
+{"id":11,"respuesta":"Interview with: Bill Nelson, NASA Administrator, TRT: 3:07.","confianza":97},
+{"id":12,"respuesta":"Plano medio, una sola persona en cuadro (el detector marcó hasta 3 pero los fotogramas muestran a una).","confianza":85}],
+"suficiencia_material_1a10":9,
+"comentario":"Material casi completo. Sobró el detalle de audio. Ligera ambigüedad en personas_max=3 frente a la hoja, que muestra una sola persona. Aparece también un rótulo con una pregunta en pantalla a los 60 s."}

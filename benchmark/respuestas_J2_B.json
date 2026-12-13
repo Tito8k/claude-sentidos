@@ -1,0 +1,14 @@
+{"jurado": "J2", "brazo": "B", "respuestas": [
+{"id":1,"respuesta":"Un hombre mayor de pelo rubio/canoso, traje oscuro y corbata roja, con pin de NASA, ante fondo nasa.gov. Su nombre y cargo no aparecen en pantalla: no se puede saber.","confianza":90},
+{"id":2,"respuesta":"El Commercial Crew Program (Programa de Tripulación Comercial) de NASA, según el texto inicial.","confianza":90},
+{"id":3,"respuesta":"no se puede saber (sin audio ni subtítulos)","confianza":95},
+{"id":4,"respuesta":"no se puede saber","confianza":95},
+{"id":5,"respuesta":"no se puede saber","confianza":95},
+{"id":6,"respuesta":"NASA y SpaceX (Space X), según el texto inicial.","confianza":90},
+{"id":7,"respuesta":"no se puede saber","confianza":95},
+{"id":8,"respuesta":"no se puede saber","confianza":95},
+{"id":9,"respuesta":"no se puede saber","confianza":95},
+{"id":10,"respuesta":"no se puede saber","confianza":95},
+{"id":11,"respuesta":"Sobre fondo negro: \"NASA and Space X have partnered to launch astronauts as part of the agency's Commercial Crew Program. What exactly is the Commercial Crew Program?\"","confianza":98},
+{"id":12,"respuesta":"Plano medio (busto), una sola persona centrada, de frente a cámara, con fondo de logos NASA, bandera de EE.UU. a la izquierda y otra bandera/sello a la derecha.","confianza":95}
+],"suficiencia_material_1a10":2,"comentario":"Solo hay una tarjeta de texto inicial y once fotogramas casi idénticos del orador sin rótulos, subtítulos ni audio; permiten responder 2, 6, 11 y 12 pero no el contenido de lo dicho ni su nombre/cargo."}
