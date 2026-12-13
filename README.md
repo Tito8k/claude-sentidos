@@ -1,5 +1,9 @@
 # claude-sentidos 👁️👂
 
+[![pruebas](https://github.com/Tito8k/claude-sentidos/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Tito8k/claude-sentidos/actions/workflows/pruebas.yml)
+[![claude-sentidos MCP server](https://glama.ai/mcp/servers/Tito8k/claude-sentidos/badges/score.svg)](https://glama.ai/mcp/servers/Tito8k/claude-sentidos)
+![macOS](https://img.shields.io/badge/macOS-13%2B-lightgrey) ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue) ![MIT](https://img.shields.io/badge/licencia-MIT-green)
+
 **Ojos y oídos locales y económicos para Claude.** Un servidor MCP para **macOS y Windows** que hace el análisis pesado de
 imagen, texto en pantalla, audio, voz y vídeo **en tu equipo** (OpenCV, Whisper, Apple Vision / RapidOCR) y le entrega a Claude
 **números y resúmenes compactos** en lugar de montones de píxeles.
@@ -118,6 +122,12 @@ python benchmark/descargar_datos.py && .venv/bin/python benchmark/medir.py   # b
 ```
 Genera sus propios datos (imágenes, un tono de 440 Hz, voz con `say`, un vídeo con un corte) y verifica que cada
 herramienta encuentra lo que debe (p. ej. la zona exacta que cambió, la frecuencia, el corte de escena).
+
+## En Glama
+
+`claude-sentidos` está en el [registro de servidores MCP de Glama](https://glama.ai/mcp/servers/Tito8k/claude-sentidos),
+donde puedes ver sus herramientas, su puntuación de calidad y probarlo en línea con el
+[MCP Inspector](https://glama.ai/mcp/inspector) antes de instalarlo.
 
 ## Lo que falta / límites
 

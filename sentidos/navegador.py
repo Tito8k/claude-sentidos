@@ -74,8 +74,23 @@ def _tok(s: str) -> int:
     return int(math.ceil(len(s) / 3.8))
 
 
+async def _evaluar(pag, js, arg=None, intentos=4):
+    """evaluate tolerante a navegaciones en curso (redirecciones, recargas): espera la carga y reintenta."""
+    for i in range(intentos):
+        try:
+            return await pag.evaluate(js, arg) if arg is not None else await pag.evaluate(js)
+        except Exception as e:  # noqa: BLE001
+            if i == intentos - 1 or "context was destroyed" not in str(e) and "navigat" not in str(e).lower():
+                raise
+            try:
+                await pag.wait_for_load_state("domcontentloaded", timeout=15000)
+            except Exception:  # noqa: BLE001
+                pass
+            await pag.wait_for_timeout(400)
+
+
 async def _resumen(pag, con_texto=True, solo_cambios=False, max_controles=120, max_texto=6000):
-    d = await pag.evaluate(_JS_INDICE, max_controles)
+    d = await _evaluar(pag, _JS_INDICE, max_controles)
     ctr = []
     for c in d["controles"]:
         etq = c["texto"] or c["valor"] or "(sin texto)"
@@ -94,7 +109,7 @@ async def _resumen(pag, con_texto=True, solo_cambios=False, max_controles=120, m
         else:
             out["texto"] = texto[:max_texto] + ("…[recortado; usa buscar_en_pagina]" if len(texto) > max_texto else "")
     _ultimo.update(url=d["url"], texto=texto)
-    alto = await pag.evaluate("document.documentElement.scrollHeight")
+    alto = await _evaluar(pag, "document.documentElement.scrollHeight")
     out["tokens_aprox"] = _tok(str(out))
     out["tokens_si_fuera_captura"] = {"pantalla": math.ceil(VIEWPORT["width"] * VIEWPORT["height"] / 750),
                                       "pagina_entera": math.ceil(VIEWPORT["width"] * max(alto, VIEWPORT["height"]) / 750)}
@@ -133,7 +148,7 @@ def leer(con_texto: bool = True, solo_cambios: bool = False, max_controles: int 
 async def _elemento(pag, n):
     el = await pag.query_selector('[data-ia="%d"]' % n)
     if el is None:
-        await pag.evaluate(_JS_INDICE, 10 ** 6)
+        await _evaluar(pag, _JS_INDICE, 10 ** 6)
         el = await pag.query_selector('[data-ia="%d"]' % n)
     return el
 
