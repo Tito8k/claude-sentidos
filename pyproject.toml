@@ -13,6 +13,7 @@ dependencies = ["mcp>=2", "numpy", "pillow", "opencv-python-headless>=4.8,<5", "
 
 [project.scripts]
 sentidos = "sentidos.servidor:main"
+sentidos-web = "sentidos.puente:main"
 
 [tool.setuptools]
 packages = ["sentidos"]
